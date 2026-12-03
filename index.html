@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fashionista - an online fashion store UI with product listing, filters and product detail layout.">
+  <title>Fashionista | Online Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER / NAV ================= -->
+  <header class="site-header">
+    <a href="#top" class="brand" id="top">FASHIONISTA</a>
+
+    <form class="search" role="search" action="#">
+      <label for="site-search" class="visually-hidden">Search products</label>
+      <input type="search" id="site-search" placeholder="Search for products...">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+      </button>
+    </form>
+
+    <!-- CSS-only mobile menu toggle -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-button" aria-label="Toggle navigation menu">&#9776;</label>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <ul>
+        <li class="dropdown">
+          <a href="#products" aria-haspopup="true">Shop &#9662;</a>
+          <ul class="dropdown-menu">
+            <li><a href="#products">Men</a></li>
+            <li><a href="#products">Women</a></li>
+            <li><a href="#products">Accessories</a></li>
+          </ul>
+        </li>
+        <li><a href="#deals">Deals</a></li>
+        <li><a href="#product-detail">Featured</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#" class="icon-btn" aria-label="Shopping cart, 2 items">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h3l2.500 11h10L21 7H7"/><circle cx="9" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/></svg>
+        <span class="cart-count">2</span>
+      </a>
+      <a href="#" class="icon-btn" aria-label="My account">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 4-7 8-7s8 2.500 8 7"/></svg>
+      </a>
+      <a href="#" class="btn btn-outline">Login</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="images/hero-banner.svg" alt="Rail of colourful clothes hanging in a boutique" class="hero-img">
+      <div class="hero-content">
+        <h1 id="hero-title">Summer Sale is Here!</h1>
+        <p>Up to 50% off on selected styles. Refresh your wardrobe with the latest trends.</p>
+        <a href="#products" class="btn btn-light">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- ================= FLASH SALE BAR ================= -->
+    <section class="flash-bar" id="deals" aria-label="Flash sale">
+      <p>&#9889; Flash Sale: Extra 20% OFF! Ends in</p>
+      <p class="timer" aria-label="2 hours 15 minutes 42 seconds left">
+        <span>02</span>:<span>15</span>:<span>42</span>
+      </p>
+    </section>
+
+    <!-- ================= SHOP LAYOUT: SIDEBAR + CONTENT ================= -->
+    <div class="shop-layout">
+
+      <!-- Filter sidebar (visual only) -->
+      <aside class="filters" aria-label="Product filters">
+        <h2>Filters</h2>
+        <form action="#">
+          <details open>
+            <summary>Category</summary>
+            <ul>
+              <li><label><input type="checkbox"> Men</label></li>
+              <li><label><input type="checkbox"> Women</label></li>
+              <li><label><input type="checkbox"> Accessories</label></li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Price</summary>
+            <ul>
+              <li><label><input type="checkbox"> Under $50</label></li>
+              <li><label><input type="checkbox"> $50 - $100</label></li>
+              <li><label><input type="checkbox"> $100+</label></li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Color</summary>
+            <ul>
+              <li><label><input type="checkbox"> Black</label></li>
+              <li><label><input type="checkbox"> White</label></li>
+              <li><label><input type="checkbox"> Blue</label></li>
+            </ul>
+          </details>
+          <button type="button" class="btn btn-small btn-full">Apply Filters</button>
+        </form>
+      </aside>
+
+      <div class="shop-content">
+
+        <!-- Category cards -->
+        <section class="categories" aria-labelledby="cat-title">
+          <h2 id="cat-title" class="visually-hidden">Shop by category</h2>
+          <a href="#products" class="category-card">
+            <img src="images/cat-men.svg" alt="" width="50" height="50">
+            <span>Men</span>
+          </a>
+          <a href="#products" class="category-card">
+            <img src="images/cat-women.svg" alt="" width="50" height="50">
+            <span>Women</span>
+          </a>
+          <a href="#products" class="category-card">
+            <img src="images/cat-accessories.svg" alt="" width="50" height="50">
+            <span>Accessories</span>
+          </a>
+        </section>
+
+        <!-- Product grid -->
+        <section class="products" id="products" aria-labelledby="products-title">
+          <div class="section-head">
+            <h2 id="products-title">Trending Products</h2>
+            <label for="sort" class="sort">Sort by
+              <select id="sort">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Top Rated</option>
+              </select>
+            </label>
+          </div>
+          <div class="product-grid">
+
+        <article class="product-card">
+          
+          <img src="images/product-tshirt.svg" alt="Classic Cotton Tee in the Men collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Classic Cotton Tee</h3>
+            <p class="stars" aria-label="Rated 4.5 out of 5">★★★★☆ <span>(4.5)</span></p>
+            <p class="price">$24 </p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="badge">Sale</span>
+          <img src="images/product-hoodie.svg" alt="Cozy Fleece Hoodie in the Men collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Cozy Fleece Hoodie</h3>
+            <p class="stars" aria-label="Rated 4.7 out of 5">★★★★☆ <span>(4.7)</span></p>
+            <p class="price">$59 <del>$79</del></p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          
+          <img src="images/product-dress.svg" alt="Floral Summer Dress in the Women collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Floral Summer Dress</h3>
+            <p class="stars" aria-label="Rated 4.8 out of 5">★★★★☆ <span>(4.8)</span></p>
+            <p class="price">$65 </p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="badge">Sale</span>
+          <img src="images/product-jeans.svg" alt="Slim Fit Denim Jeans in the Men collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Slim Fit Denim Jeans</h3>
+            <p class="stars" aria-label="Rated 4.4 out of 5">★★★★☆ <span>(4.4)</span></p>
+            <p class="price">$48 <del>$60</del></p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          
+          <img src="images/product-jacket.svg" alt="Everyday Utility Jacket in the Women collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Everyday Utility Jacket</h3>
+            <p class="stars" aria-label="Rated 4.6 out of 5">★★★★☆ <span>(4.6)</span></p>
+            <p class="price">$89 </p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="badge">Sale</span>
+          <img src="images/product-sneaker.svg" alt="Urban Run Sneakers in the Accessories collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Urban Run Sneakers</h3>
+            <p class="stars" aria-label="Rated 4.5 out of 5">★★★★☆ <span>(4.5)</span></p>
+            <p class="price">$72 <del>$90</del></p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          
+          <img src="images/product-watch.svg" alt="Minimal Steel Watch in the Accessories collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Minimal Steel Watch</h3>
+            <p class="stars" aria-label="Rated 4.9 out of 5">★★★★☆ <span>(4.9)</span></p>
+            <p class="price">$120 </p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="badge">Sale</span>
+          <img src="images/product-bag.svg" alt="Leather Tote Bag in the Accessories collection" width="200" height="200" loading="lazy">
+          <div class="product-info">
+            <h3>Leather Tote Bag</h3>
+            <p class="stars" aria-label="Rated 4.7 out of 5">★★★★☆ <span>(4.7)</span></p>
+            <p class="price">$95 <del>$120</del></p>
+            <button type="button" class="btn btn-small">Add to Cart</button>
+          </div>
+        </article>
+          </div>
+        </section>
+
+        <!-- Product detail layout -->
+        <section class="product-detail" id="product-detail" aria-labelledby="detail-title">
+          <h2 id="detail-title" class="visually-hidden">Featured product details</h2>
+          <figure class="detail-image">
+            <img src="images/product-jacket.svg" alt="Everyday Utility Jacket, large view" width="400" height="400">
+            <figcaption>Everyday Utility Jacket</figcaption>
+          </figure>
+          <div class="detail-info">
+            <p class="tag">New Arrival</p>
+            <h3>Everyday Utility Jacket</h3>
+            <p class="stars" aria-label="Rated 4.6 out of 5">★★★★☆ <span>(128 reviews)</span></p>
+            <p class="price big">$89 <del>$110</del></p>
+            <p>A lightweight jacket with a relaxed fit and four roomy pockets. Perfect for cool evenings and travel days.</p>
+
+            <form action="#" class="detail-form">
+              <fieldset>
+                <legend>Size</legend>
+                <div class="options">
+                  <input type="radio" name="size" id="s-s"><label for="s-s">S</label>
+                  <input type="radio" name="size" id="s-m" checked><label for="s-m">M</label>
+                  <input type="radio" name="size" id="s-l"><label for="s-l">L</label>
+                  <input type="radio" name="size" id="s-xl"><label for="s-xl">XL</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Color</legend>
+                <div class="options swatches">
+                  <input type="radio" name="color" id="c-brown" checked><label for="c-brown" class="swatch" style="background:#5b4636" title="Brown"><span class="visually-hidden">Brown</span></label>
+                  <input type="radio" name="color" id="c-black"><label for="c-black" class="swatch" style="background:#222" title="Black"><span class="visually-hidden">Black</span></label>
+                  <input type="radio" name="color" id="c-blue"><label for="c-blue" class="swatch" style="background:#2f5d8a" title="Blue"><span class="visually-hidden">Blue</span></label>
+                </div>
+              </fieldset>
+              <div class="qty-row">
+                <label for="qty">Quantity</label>
+                <input type="number" id="qty" value="1" min="1" max="10">
+                <button type="button" class="btn">Add to Cart</button>
+                <button type="button" class="btn btn-outline">&#9825; Wishlist</button>
+              </div>
+            </form>
+
+            <details class="accordion">
+              <summary>Product details</summary>
+              <ul>
+                <li>100% organic cotton</li>
+                <li>Machine washable</li>
+                <li>Four front pockets</li>
+              </ul>
+            </details>
+            <details class="accordion">
+              <summary>Shipping &amp; returns</summary>
+              <p>Free shipping on orders over $50. Easy 30-day returns.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+          <h2 id="reviews-title">What Our Customers Say</h2>
+          <div class="review-grid">
+            <article class="review">
+              <img src="images/avatar-emily.svg" alt="Emily R." width="40" height="40">
+              <h3>Emily R.</h3>
+              <blockquote>"Absolutely love the quality and fast shipping! My new favorite store."</blockquote>
+            </article>
+            <article class="review">
+              <img src="images/avatar-james.svg" alt="James K." width="40" height="40">
+              <h3>James K.</h3>
+              <blockquote>"Great selection and amazing deals. The flash sale was a steal!"</blockquote>
+            </article>
+            <article class="review">
+              <img src="images/avatar-sophia.svg" alt="Sophia L." width="40" height="40">
+              <h3>Sophia L.</h3>
+              <blockquote>"Customer service was super helpful. Will definitely shop again!"</blockquote>
+            </article>
+          </div>
+        </section>
+
+        <!-- Newsletter / sign-up form -->
+        <section class="newsletter" id="newsletter" aria-labelledby="news-title">
+          <h2 id="news-title">Stay in the Loop!</h2>
+          <p>Sign up for exclusive offers, new arrivals, and more.</p>
+          <form action="#">
+            <label for="news-email" class="visually-hidden">Your email address</label>
+            <input type="email" id="news-email" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-coral">Subscribe</button>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <nav aria-label="Account links">
+        <h2>Account</h2>
+        <ul>
+          <li><a href="#">Login</a></li>
+          <li><a href="#">Register</a></li>
+          <li><a href="#">Order History</a></li>
+          <li><a href="#">Wishlist</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help links">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Policy links">
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Follow Us</h2>
+        <ul class="social"><li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/></svg></a></li><li><a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></a></li><li><a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.600 19.300c-.1-.8-.2-2 0-2.900l1.200-5s-.3-.6-.3-1.500c0-1.400.8-2.400 1.800-2.400.9 0 1.300.6 1.300 1.400 0 .9-.5 2.100-.8 3.300-.2 1 .5 1.800 1.500 1.800 1.800 0 3.200-1.900 3.200-4.600 0-2.400-1.700-4.100-4.200-4.100a4.400 4.400 0 0 0-4.600 4.400c0 .9.300 1.800.8 2.300.1.100.1.200.1.300l-.3 1.200c0 .2-.2.300-.4.200-1.300-.6-2.100-2.500-2.100-4 0-3.300 2.400-6.300 6.900-6.300 3.600 0 6.400 2.600 6.400 6 0 3.600-2.300 6.500-5.400 6.500-1.100 0-2.100-.6-2.400-1.200l-.7 2.500c-.2.900-.9 2-1.300 2.700A10 10 0 1 0 12 2z"/></svg></a></li></ul>
+      </div>
+      <p class="copy">&copy; 2026 Fashionista. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
